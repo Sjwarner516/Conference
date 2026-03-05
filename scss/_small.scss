@@ -1,0 +1,263 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+} // end all elements
+
+
+/* --------------------------- BODY --------------------------- */
+body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+}
+
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {
+  border-bottom: 1px solid $greyColor;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 150px auto 44px;
+  column-gap: $gutter;
+  align-items: center;
+  padding: .5rem $gutter;
+}
+
+/* Group container */
+.title-group {
+  display: flex;
+  flex-direction: column;   // STACKS THEM
+}
+
+/* Main title */
+.main-title {
+  font-size: 1.6rem;
+  font-weight: $lightWeight;
+  color: $primaryColor;
+}
+
+/* Subtitle */
+.sub-title {
+  font-size: 0.9rem;
+  color: $secondaryColor;
+}
+ // end header
+
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+#hamburgerBtn {
+    position: relative;
+    border: 1px solid $greyColor;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    border-radius: 10px;
+    .top, .bottom {
+        position: absolute;
+        left: 25%;
+         height: 2px;
+         width: 50%;
+        background-color: $greyColor;
+        transition: all .3s ease;
+        
+    }
+
+    .top {top: 33%;}
+    .bottom {top: 62%;}
+} // end hamburger button
+
+#hamburgerBtn.open {
+    .top {
+        transform: rotate(45deg);
+        top: 48%;
+        width: 60%;
+        left: 20%;
+    }
+    .bottom {
+        transform: rotate(-45deg);
+        top: 48%;
+        width: 60%;
+        left: 20%;
+    }
+} // end hamburger button open state
+
+ nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+   display: none;
+ 
+li a {
+    color: $primaryColor;
+    text-decoration: none;
+    display: block;
+    padding: .75rem $gutter;
+    border-bottom: 1px solid $greyColor;
+}
+li.active a {
+     color: $secondaryColor;
+} 
+ }
+ 
+nav ul.open {
+    display: block;
+} // end nav open state
+
+
+
+
+
+
+
+
+
+
+/* --------------------------- MAIN --------------------------- */
+main {
+    h1 {
+        padding: 1rem $gutter.5rem $gutter;
+        font-size: 1.5rem;
+        color: $secondaryColor;
+        font-weight: $lightWeight
+    }
+    p {
+        padding: .5rem $gutter;
+        color: #333;
+        line-height: $leading;
+    }
+}// end main
+
+.hero{
+    position: relative;
+    div{
+        background: linear-gradient(90deg,rgba(87, 115, 60, 1) 0%, rgba(87, 115, 60, 0.59) 40%);
+        padding: 0px;
+         position: absolute; 
+         top: 0px;
+         left: 0px;
+         right: 0;
+         color: $accentColor;
+        h3{text-shadow: 0 0 2px black;
+        }
+        p{text-shadow: 0 0 2px black;
+        color: $accentColor;
+        }
+    }
+
+ 
+    video{
+
+    width: 100%;
+    height: auto;
+     ;
+}}
+
+
+.speakers {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 3rem;
+ 
+}
+
+.flip-card {
+  background: transparent;
+  width: 280px;
+  height: 380px;
+  perspective: 1000px;
+  cursor: pointer;
+
+  &.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* FRONT + BACK */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* FRONT */
+.flip-card-front {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  h3 {
+    margin: 1rem 0;
+    color: $secondaryColor;
+  }
+}
+
+/* BACK */
+.flip-card-back {
+  background: $secondaryColor;
+  color: white;
+  transform: rotateY(180deg);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+
+  h3 {
+    color: $accentColor;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+    background-color: $primaryColor
+} // end footer wrapper
+
+footer {
+    font-size: .85rem;
+    padding: 1rem $gutter;
+    color: $greyColor;
+    text-align: center;
+    line-height: $leading;
+    a {color: $greyColor;}
+}// end footer
